@@ -1,0 +1,30 @@
+{{ partial "header.html" . }}
+
+{{ partial "content_header.html" . }}
+
+<body class="page-body boxed-container">
+    <main role="main" class="flex-shrink-0">
+    <div class="container">
+        <h1 class="mt-5">{{ .Title }}</h1>
+        <div class="content">
+            {{ .Content | markdownify | safeHTML }}
+        </div>
+    </div>
+    </main>
+
+    <style>
+        .content{font-size:15px;line-height:1.75;color:#222636;}
+	.content a{color:#4259EF;}
+	.content a:hover{color:#F47466;}
+	.content h1,.content h2,.content h3,.content h4{margin: 15px 15px 15px 0px;font-weight:700;}
+	.content p{line-height:1.75;margin:15px 0;}
+	.main-content{margin-left:0px;min-height:70vh;}
+	.page-header{left:0px;}
+	.container{max-width:760px;padding-bottom:48px;}
+	.container > h1{font-size:1.75rem;letter-spacing:-.02em;}
+        img{max-width:100%;}
+    </style>
+
+{{ partial "content_footer.html" . }}
+
+{{ partial "footer.html" . }}

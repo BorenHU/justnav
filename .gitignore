@@ -1,0 +1,22 @@
+# Hugo build output
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Env / secrets
+.env
+.env.*
+
+# Logs / temp
+*.log
+*.tmp
+
+# Scaffold config that conflicts with config.toml
+/hugo.toml

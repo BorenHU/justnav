@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>找不到页面 - {{ .Site.Title }}</title>
+    <link rel="shortcut icon" href="{{ absURL $.Site.Params.images.favicon }}" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" />
+    <style>
+        body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:#F4F6FC;color:#222636;font-family:Quicksand,Nunito,"PingFang SC","Microsoft YaHei",sans-serif}
+        .box{padding:24px}
+        .code{font-size:72px;font-weight:700;line-height:1;background:linear-gradient(120deg,#4259EF,#F47466);-webkit-background-clip:text;background-clip:text;color:transparent}
+        p{color:#646E8C;margin:12px 0 24px}
+        a{display:inline-block;padding:8px 20px;border-radius:10px;background:#4259EF;color:#fff;text-decoration:none;font-weight:600}
+        a:hover{background:#374AD4}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="code">404</div>
+        <p>找不到页面</p>
+        <a href="/">返回首页</a>
+    </div>
+</body>
+</html>
