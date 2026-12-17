@@ -500,28 +500,34 @@ blockquote, dd, dl, figure, form, pre,
   position: relative;
   overflow: hidden;
   border-radius: var(--jn-radius) !important;
-  border: 1px solid var(--jn-border) !important;
+  border: 0 !important;
   background: var(--jn-card) !important;
-  box-shadow: var(--jn-shadow);
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s, border-color .3s;
+  box-shadow: var(--jn-shadow), 0 0 0 1px var(--jn-border);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s;
 }
-.url-card .card::before {
+/* 悬停渐变描边（与 jayfar.top 项目卡一致：主色 → 珊瑚 → 浅主色） */
+.url-card .card::after {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, var(--jn-primary), var(--jn-accent));
-  opacity: .55;
-  transition: opacity .25s;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #4259EF, #F47466, #6B7FFF);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transform: translateZ(0);
+  transition: opacity .25s ease;
 }
-.url-card .card:hover {
+.url-card .card:hover,
+.io-black-mode .url-card .card:hover {
   transform: translateY(-3px);
-  border-color: rgba(66, 89, 239, .4) !important;
   box-shadow: var(--jn-shadow-hover);
 }
-.url-card .card:hover::before { opacity: 1; }
+.url-card .card:hover::after { opacity: 1; }
 .url-card .url-info strong { color: var(--jn-fg); font-weight: 700; }
 .url-card .url-info .text-muted { color: var(--jn-muted) !important; }
 .url-card .togo { opacity: .45; color: var(--jn-muted); transition: opacity .2s, color .2s; }
@@ -530,12 +536,8 @@ blockquote, dd, dl, figure, form, pre,
 .io-black-mode .url-card .card,
 .io-black-mode .url-card .url-body .card {
   background: #1D1E26 !important;
-  border: 1px solid #2A2C38 !important;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, .4);
-}
-.io-black-mode .url-card .card:hover {
-  border-color: rgba(129, 140, 248, .45) !important;
-  box-shadow: var(--jn-shadow-hover);
+  border: 0 !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .4), 0 0 0 1px #2A2C38;
 }
 .io-black-mode .url-card .url-info strong { color: var(--jn-fg); }
 .io-black-mode .url-card .url-info .text-muted { color: var(--jn-muted) !important; }
@@ -656,3 +658,9 @@ footer.main-footer .jn-heart {
   }
   .jn-welcome__title { font-size: 1.45rem; }
 }
+
+/* ---------- 文本选中遮罩：主题珊瑚色 ---------- */
+::selection { background: rgba(244, 116, 102, .85); color: #fff; text-shadow: none; }
+::-moz-selection { background: rgba(244, 116, 102, .85); color: #fff; text-shadow: none; }
+.jn-hero ::selection { background: #F47466; color: #fff; -webkit-text-fill-color: #fff; }
+.jn-brand::selection, .jn-welcome__title::selection { background: #F47466; -webkit-text-fill-color: #fff; }

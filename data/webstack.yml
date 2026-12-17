@@ -4,20 +4,24 @@
   links:
     - title: Jayfar's personal page
       url: https://jayfar.pages.dev
-      logo: jayfar.png
+      logo: jayfar-home.svg
       description: 个人主页
     - title: Jayfar Blog
       url: https://jayfar.top/
-      logo: jayfar.jpg
+      logo: jayfar-blog.png
       description: 个人博客
     - title: Justnav
-      url: https://justnav-9q3u.vercel.app/
-      logo: https://img.wjwj.top/2025/02/11/8cfc1ac83f2552ef2e6c8e8a0b68540b.png
+      url: https://justnav.jayfar.top/
+      logo: justnav.svg
       description: 你的专属上网指南针
-    - title: GitHub
-      logo: github.png
-      url: https://github.com/
-      description: GitHub 开源社区。
+    - title: Daily Hot
+      url: https://hot.jayfar.top/
+      logo: dailyhot.png
+      description: 今日热榜，汇聚全网热点
+    - title: GitHub @BorenHU
+      logo: github-borenhu.png
+      url: https://github.com/BorenHU
+      description: 开源项目与代码仓库
     - title: 关注我
       logo: 关注.jpg
       url: https://jayfar.top
